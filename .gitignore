@@ -1,0 +1,12 @@
+# Dependencies and build output (Netlify rebuilds these itself)
+node_modules
+dist
+
+# Local secrets and logs
+.env
+.env.*
+*.log
+
+# Editor, OS and Netlify CLI files
+.DS_Store
+.netlify

@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #2f80ff;
+  --color-accent-hover: #4d93ff;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  background-color: #000000;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #000000;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Black canvas: a soft blue glow in the top-left corner and a faint dot grid that fades out. */
+.app-bg {
+  position: relative;
+  isolation: isolate;
+  background-color: #000000;
+  background-image: radial-gradient(900px 480px at 0% -10%, rgba(47, 128, 255, 0.14), transparent 60%);
+}
+
+.app-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 25% 0%, #000 25%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 25% 0%, #000 25%, transparent 100%);
+}
+
+/* Gradient text, used for the coach's name in the greeting. */
+.text-gradient {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Gentle entrance when a page loads. */
+.animate-rise {
+  animation: rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* SKY logo: a blue light travels around the infinity loop forever.
+   The loop is drawn with pathLength="100", so one full lap is a 100-unit change in dash offset. */
+.logo-trail {
+  animation: logo-travel 3s linear infinite;
+  filter: drop-shadow(0 0 1.5px rgba(47, 128, 255, 0.9));
+}
+
+@keyframes logo-travel {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-ping {
+    animation: none;
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::selection {
+  background: rgba(47, 128, 255, 0.35);
+}
+
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.8);
+  opacity: 0.7;
+  cursor: pointer;
+}

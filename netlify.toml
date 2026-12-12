@@ -1,0 +1,25 @@
+# Netlify configuration for SKY.
+# Netlify reads this file on every build when the site is connected to Git.
+# The same settings are used by `netlify deploy`.
+
+[build]
+  # Vite, Tailwind and TypeScript are devDependencies. Netlify can skip those during its own
+  # install step, which causes "vite: not found". The explicit install below guarantees they are present.
+  command = "npm install --include=dev --no-audit --no-fund && npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 7 needs Node 20.19+ or 22.12+. Node 22 always meets that.
+  NODE_VERSION = "22"
+  # Also install devDependencies during Netlify's own dependency step.
+  NPM_FLAGS = "--include=dev"
+
+# SKY uses URL hashes for its pages (#/members, #/notes, ...), so no redirect rules are needed.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
